@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17100c">
+<title>Maniac Forums RPG 3D</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="bild" aria-label="Maniac Forums RPG 3D, Spielfläche"></canvas>
+<div id="ort"></div>
+<div id="marke" hidden></div>
+<button id="reden" hidden></button>
+<div id="gespraech" hidden role="dialog" aria-live="polite"><div id="wer"></div><p id="text"></p><div id="wahl"></div><span id="weiter">▼</span></div>
+<div id="fps"></div>
+<div id="stick"><i></i></div>
+<button id="zahn" aria-label="Einstellungen">⚙</button>
+<div id="tafel" hidden>
+<h2>Einstellungen</h2>
+<div class="reihe" data-w="stufe"><b>Grafik</b><button data-v="auto">Auto</button><button data-v="niedrig">Niedrig</button><button data-v="mittel">Mittel</button><button data-v="hoch">Hoch</button></div>
+<div class="reihe" data-w="ton"><b>Ton</b><button data-v="1">An</button><button data-v="0">Aus</button></div>
+<div class="reihe" data-w="fps"><b>Bildrate</b><button data-v="1">Zeigen</button><button data-v="0">Verbergen</button></div>
+<div class="reihe"><button id="messen">Tempo messen (20 s)</button><button id="zu">Zurück</button></div>
+<p id="ergebnis"></p>
+<p id="hilfe"></p>
+</div>
+<div id="laden"><h1>Maniac Forums RPG</h1><p id="ladetext">Die Startseite wird geladen …</p><div><i id="balken"></i></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+// Liest eine Karte aus maniac-rpg-32 (nur lesend) und schreibt sie als daten/<karte>.json. node werkzeuge/karte.mjs <Ordner maniac-rpg-32> start
+import fs from 'fs'; import path from 'path'; import vm from 'vm'; import { fileURLToPath } from 'url';
+const [alt, id] = process.argv.slice(2), hier = path.dirname(fileURLToPath(import.meta.url)), ruf = f => fs.readFileSync(path.join(alt, 'js', f), 'utf8');
+const nichts = new Proxy(function () {}, { get: (_, k) => k === Symbol.toPrimitive ? () => 0 : k === Symbol.iterator ? function* () {} : nichts, apply: () => nichts, construct: () => nichts, set: () => true });
+const ktx = vm.createContext({ document: nichts, window: nichts, navigator: nichts, localStorage: nichts, location: { protocol: '', hostname: '' }, addEventListener() {}, matchMedia: () => ({ matches: false }), requestAnimationFrame() {}, console, setTimeout() {}, TextEncoder, TextDecoder, btoa, atob });
+ktx.window = ktx;
+for (const f of ['pixel', 'core', 'art', 'figuren', 'baukasten', 'leute', 'portraits', 'data', 'world', 'dungeon', 'battle', 'effekte', 'npcs', 'story', 'maps']) vm.runInContext(ruf(f + '.js'), ktx, { filename: f });
+const m = JSON.parse(vm.runInContext(`(() => { const m = buildMap(${JSON.stringify(id)}); return JSON.stringify({ id: m.id, n: m.d.n, w: m.w, h: m.h, boden: m.g, hindernis: m.o, deko: m.dc, haeuser: m.d.houses, punkte: m.d.P, eintraege: m.ents.map(e => ({ id: e.id, k: e.k, x: e.x, y: e.y, txt: typeof e.txt === 'string' ? e.txt : undefined, zu: e.to })) }); })()`, ktx));
+fs.writeFileSync(path.join(hier, '../daten', id + '.json'), JSON.stringify(m));
+for (let y = 0; y < m.h; y++) console.log(String(y).padStart(2), Array.from({ length: m.w }, (_, x) => { const e = m.eintraege.find(e => e.x === x && e.y === y), i = y * m.w + x, o = m.hindernis[i]; return e ? { link: 'L', npc: 'N', sign: 'S', chest: 'K', save: 'M', obj: 'O' }[e.k] || '?' : o ? { baum: 'T', farn: 'f', wasser: '~' }[o] || '#' : m.boden[i] === 'platz' ? '.' : ' '; }).join(''));

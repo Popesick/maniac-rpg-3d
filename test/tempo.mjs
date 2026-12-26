@@ -1,0 +1,7 @@
+// Misst Bilder/s auf einer Rundfahrt über den Platz, mit echter Grafikkarte und normaler Bildschirmsynchronisation.
+// Läuft sich erst warm (WARM Sekunden, sonst 15), weil kleine Rechner nach kurzer Zeit drosseln. AUTO=1: mit mitlaufender Auflösung statt fester.
+// PW=<Ordner mit playwright-core> node test/tempo.mjs [pc|handy|quer] [Sekunden] [Stufen...]
+import { server, chrome, auf, devices } from './browser.mjs';
+const [art = 'pc', sek = '12', ...st] = process.argv.slice(2), s = await server(), b = await chrome(), geraet = art !== 'pc' ? { ...devices[art === 'quer' ? 'Pixel 7 landscape' : 'Pixel 7'] } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5 }; delete geraet.defaultBrowserType;
+for (const n of st.length ? st : ['niedrig', 'mittel', 'hoch']) { const p = await auf(b, `${s.url}?${process.env.AUTO ? '' : 'fest&'}stufe=${n}${process.env.MIT ? '&mit=' + process.env.MIT : ''}`, geraet); if (p.fehler.length) console.log(p.fehler.join('\n').slice(0, 800)); await p.evaluate(() => PROBE.fahr(true)); await p.waitForTimeout((process.env.WARM || 15) * 1000); const e = await p.evaluate(async ms => { const e = await PROBE.takt.messen(ms), c = PROBE.R.domElement; return { ...e, bild: c.width + 'x' + c.height, gpu: PROBE.gpu(), aufrufe: PROBE.R.info.render.calls, dreiecke: PROBE.R.info.render.triangles }; }, sek * 1000); console.log(art, n.padEnd(8), JSON.stringify(e)); await p.context().close(); }
+await b.close(); s.zu();

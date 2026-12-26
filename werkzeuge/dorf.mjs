@@ -1,0 +1,20 @@
+// Baut modelle/dorf.glb (Häuser und Kleinteile der Startseite). node werkzeuge/dorf.mjs <Quellordner>
+import path from 'path'; import { createRequire } from 'module'; import { fileURLToPath, pathToFileURL } from 'url'; import { laden, unter, verschmelze, schreibe } from './bauteile.mjs';
+const Q = path.resolve(process.argv[2]), L = await laden(Q), D = unter(Q + '/x/dorf', 'Village') + '/glTF/', E = Q + '/x/dinge/Exports/glTF/', dorf = n => D + n + '.gltf', ding = n => E + n + '.gltf', gl = { MI_WoodTrim_Wear: 'MI_WoodTrim' };
+// Fachwerkhaus, Grundriss 10 x 6 m, Front nach +z, zwei Geschosse, First quer
+const W = (reihe, y, z, n, w = 0) => reihe.map((t, i) => { const a = -(reihe.length - 1) + i * 2, r = w * Math.PI / 180; return t && [t, a * Math.cos(r) + z * Math.sin(r), y, -a * Math.sin(r) + z * Math.cos(r), w]; }).filter(Boolean);
+const U = 'Wall_UnevenBrick_', P = 'Wall_Plaster_', ecken = (t, y, dreh = [0, 0, 0, 0]) => [[5, 3, -90], [5, -3, 0], [-5, -3, 90], [-5, 3, 180]].map(([x, z, w], i) => [t, x, y, z, w + dreh[i]]);
+const haus = [
+  ...W([U + 'Straight', U + 'Window_Wide_Round', U + 'Door_Round', U + 'Window_Wide_Round', U + 'Straight'], 0, 3), ...W([null, 'Window_Wide_Round1', null, 'Window_Wide_Round1', null], 0, 3), ...W([null, 'WindowShutters_Wide_Round_Open', null, 'WindowShutters_Wide_Round_Open', null], 0, 3),
+  ['DoorFrame_Round_Brick', 0, 0, 3], ['Door_1_Round', -.52, 0, 2.9],
+  ...[90, 270].flatMap(w => [...W([U + 'Straight', U + 'Window_Thin_Round', U + 'Straight'], 0, 5, 3, w), ...W([null, 'Window_Thin_Round1', null], 0, 5, 3, w), ...W([P + 'WoodGrid', P + 'Window_Wide_Flat2', P + 'WoodGrid'], 3, 5, 3, w), ...W([null, 'Window_Wide_Flat1', null], 3, 5, 3, w)]),
+  ...W([U + 'Straight', U + 'Window_Thin_Round', U + 'Straight', U + 'Window_Thin_Round', U + 'Straight'], 0, 3, 3, 180), ...W([null, 'Window_Thin_Round1', null, 'Window_Thin_Round1', null], 0, 3, 3, 180),
+  ...W([P + 'WoodGrid', P + 'Window_Wide_Flat2', P + 'Straight', P + 'Window_Wide_Flat2', P + 'WoodGrid'], 3, 3), ...W([null, 'Window_Wide_Flat1', null, 'Window_Wide_Flat1', null], 3, 3), ...W([null, 'WindowShutters_Wide_Flat_Open', null, 'WindowShutters_Wide_Flat_Open', null], 3, 3),
+  ...W([P + 'WoodGrid', P + 'Straight', P + 'WoodGrid', P + 'Straight', P + 'WoodGrid'], 3, 3, 3, 180),
+  ...ecken('Corner_Exterior_Brick', 0), ...ecken('Corner_Exterior_Wood', 3), ['Roof_RoundTiles_6x10', 0, 6, 0, 90], ['Roof_Front_Brick6', 5, 6, 0, 90], ['Roof_Front_Brick6', -5, 6, 0, -90],
+  ['Prop_Chimney', -2.6, 7.4, -1.2], ['Roof_Dormer_RoundTile', 2, 7, 1.15, -90], ['Prop_Vine6', 3.4, 6, 3.15], ['Prop_Vine5', -4.1, 3.1, 3.15], ['Prop_Vine1', 5.15, 3.4, 1.4, 90]
+];
+const zaun = n => Array.from({ length: n }, (_, i) => [i ? 'Prop_WoodenFence_Extension' + (1 + i % 2) : 'Prop_WoodenFence_Single', i * 2, 0, 0]);
+const { MeshoptSimplifier: V } = await import(pathToFileURL(createRequire(path.join(Q, 'npm/x.js')).resolve('meshoptimizer'))); await V.ready;
+const leicht = (G, m, n) => { const g = G[m], [ix] = V.simplify(new Uint32Array(g.I), new Float32Array(g.P), 3, n * 3, .02, ['Permissive']); g.I = Array.from(ix); const neu = new Map(), h = { P: [], N: [], U: [], I: [] }; for (const v of g.I) { if (!neu.has(v)) { neu.set(v, neu.size); h.P.push(...g.P.slice(v * 3, v * 3 + 3)); h.N.push(...g.N.slice(v * 3, v * 3 + 3)); h.U.push(...g.U.slice(v * 2, v * 2 + 2)); } h.I.push(neu.get(v)); } G[m] = h; return G; };
+await schreibe(L, { haus: leicht(leicht(verschmelze(haus, dorf, gl), 'MI_RockTrim', 5000), 'MI_WoodTrim', 6000), wagen: verschmelze([['Prop_Wagon']], dorf, gl), kisten: verschmelze([['Prop_Crate', 0, 0, 0, 12], ['Prop_Crate', 1.15, 0, .15, -20, .85], ['Prop_Crate', .3, 1.06, .05, 40, .7]], dorf, gl), zaun3: verschmelze(zaun(3), dorf, gl), steine: verschmelze([['Prop_Brick1', 0, .1, 0, 0, 1.6], ['Prop_Brick2', .5, .1, .2, 50, 1.4], ['Prop_Brick4', -.3, .1, .45, 100, 1.3]], dorf, gl), fass: verschmelze([['Barrel']], ding), bank: verschmelze([['Bench', 0, 0, 0, 0, .8]], ding), laterne: verschmelze([['Lantern_Wall']], ding) }, path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../modelle/dorf.glb'));

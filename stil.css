@@ -112,3 +112,8 @@ body:not(.titelbild):has(#menues .menue:not(.kampf)) #zahn{visibility:hidden}
 /* Laden: Guthaben oben rechts, Menü links, damit die Figuren zu sehen bleiben */
 .geld{padding:8px 16px}.geld .zeile{gap:2px 10px}
 @media (min-width:761px){.menue>.seite>.geld{position:fixed;right:max(14px,env(safe-area-inset-right));top:max(48px,calc(env(safe-area-inset-top) + 44px))}.menue:not(.kampf):has(.geld){justify-content:flex-start;padding-left:max(6vw,env(safe-area-inset-left))}}
+/* Minikarte */
+#mini{position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 54px);width:190px;height:190px;border:1px solid #7a5a34;box-shadow:0 0 0 3px rgba(12,8,6,.7);border-radius:3px;opacity:.92;cursor:pointer;touch-action:none}
+@media (pointer:coarse),(max-width:760px),(max-height:480px){#mini{width:104px;height:104px;opacity:.85}}
+@media (max-width:760px) and (orientation:portrait){#mini{top:calc(max(10px,env(safe-area-inset-top)) + 96px)}}
+.regler{display:flex;align-items:center;gap:8px;min-height:44px}.regler input{width:150px;accent-color:#d6a35c;touch-action:none}

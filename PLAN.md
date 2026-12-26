@@ -53,3 +53,5 @@ Die Tabelle darüber stammt aus der Probeszene.
 - Der Text unter „Steuerung“ und die Hinweise auf noch nicht gebaute Gegenden sind neu. Alles andere ist wortgleich.
 - Schrittgeräusche kommen, wenn in der Bewegung ein Fuß aufsetzt.
 - Bei Schildern, Türen und Erzähltexten bleibt das Bild stehen. Nur im Gespräch mit einer Figur fährt die Kamera heran.
+- Minikarte oben rechts (Norden oben, 19×19 Felder, am Handy 15×15 und kleiner); Antippen öffnet die große Karte.
+- Im Vollbild folgt die Kamera der Maus, weich nachgezogen; Empfindlichkeit in den Optionen und am Zahnrad.

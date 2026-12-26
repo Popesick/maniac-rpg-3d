@@ -21,6 +21,7 @@
 <div id="konto" hidden></div>
 <div id="fps" hidden></div>
 <div id="leiste" hidden><button data-t="back">Menü</button><button data-t="map">Karte</button><button data-t="log">Quests</button></div>
+<canvas id="mini" hidden role="button" aria-label="Kleine Karte, öffnet die große Karte"></canvas>
 <button id="reden" hidden></button>
 <div id="stick"><i></i></div>
 <div id="titel" hidden><h1>Maniac Forums</h1><p>RPG</p></div>
@@ -33,9 +34,10 @@
 <div id="toast" role="status"></div>
 <button id="zahn" aria-label="Einstellungen">⚙</button>
 <div id="tafel" hidden>
-<h2>Grafik</h2>
+<h2>Grafik und Kamera</h2>
 <div class="reihe" data-w="stufe"><b>Stufe</b><button data-v="auto">Auto</button><button data-v="niedrig">Niedrig</button><button data-v="mittel">Mittel</button><button data-v="hoch">Hoch</button></div>
 <div class="reihe" data-w="fps"><b>Bildrate</b><button data-v="1">Zeigen</button><button data-v="0">Verbergen</button></div>
+<div class="reihe"><b>Kamera</b><label class="regler">träge <input id="maus" type="range" min="1" max="10" step="1" aria-label="Kamera-Empfindlichkeit"> flink <span id="mauswert"></span></label></div>
 <div class="reihe"><button id="messen">Tempo messen (20 s)</button><button id="zu">Zurück</button></div>
 <p id="ergebnis"></p>
 <p id="hilfe"></p>

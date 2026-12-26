@@ -19,6 +19,8 @@ function text(s, x, y, col = C.w, hi = C.y, max = 1e9, sc = 1) { s = String(s); 
 function bar(x, y, w, v, m, col) { if (Mit) tafelbei(x, y).z.push({ x, y: y - 3, bal: clamp(v / m, 0, 1), k: TINTE[col] || 'gold' }); }
 function dosBox(x, y, w, h, title, col = C.b) { if (Mit) tafelneu(x, y, w, h, title, col !== C.b); }
 function nesBox(x, y, w, h) { if (Mit) tafelneu(x, y, w, h); }
+// Guthaben im Laden: beschriftet und am Rand statt mitten im Bild
+function goldBox() { if (Mit) { const t = tafelneu(1e4, 1e4, 200, 22); t.geld = 1; t.z.push({ x: 1e4, y: 1e4, s: 'Dein Guthaben:', k: 'blass' }, { x: 1e4 + 100, y: 1e4, s: S.gold + ' Klicks', k: 'gold' }); } }
 function fenster32() {}
 function rect() {}
 function wrap(s) { return fill(s).split('\n'); } // Zeilen bricht der Browser um
@@ -28,7 +30,7 @@ const bild32 = bildLeer, kopf32 = bildLeer;
 // Zeilen gleicher Höhe zusammenfassen und als Tafel ausgeben
 function tafelHtml(t) {
   const zeilen = []; for (const z of [...t.z].sort((a, b) => a.y - b.y || a.x - b.x)) { const l = zeilen[zeilen.length - 1]; if (l && Math.abs(l.y - z.y) < 4) l.t.push(z); else zeilen.push({ y: z.y, t: [z] }); }
-  return `<div class="blatt${t.rot ? ' rot' : ''}">${t.titel ? `<h3>${sicher(t.titel)}</h3>` : ''}${zeilen.map(l => { l.t.sort((a, b) => a.x - b.x); return `<div class="zeile${l.t.length > 1 ? ' mehr' : ''}">${l.t.map(z => z.bal !== undefined ? `<i class="balken ${z.k}" style="--v:${(z.bal * 100).toFixed(1)}%"></i>` : `<span class="${z.k}${z.gross ? ' gross' : ''}">${fett(z.s)}</span>`).join('')}</div>`; }).join('')}</div>`;
+  return `<div class="blatt${t.rot ? ' rot' : ''}${t.geld ? ' geld' : ''}">${t.titel ? `<h3>${sicher(t.titel)}</h3>` : ''}${zeilen.map(l => { l.t.sort((a, b) => a.x - b.x); return `<div class="zeile${l.t.length > 1 ? ' mehr' : ''}">${l.t.map(z => z.bal !== undefined ? `<i class="balken ${z.k}" style="--v:${(z.bal * 100).toFixed(1)}%"></i>` : `<span class="${z.k}${z.gross ? ' gross' : ''}">${fett(z.s)}</span>`).join('')}</div>`; }).join('')}</div>`;
 }
 const setzHtml = (e, h) => { if (e.alt !== h) { e.alt = h; e.innerHTML = h; } };
 /* ---------- Ebenen: alles, was das Spiel mit push({ draw }) zeigt ---------- */

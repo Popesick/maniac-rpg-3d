@@ -1,0 +1,1 @@
+{ "name": "Maniac Forums RPG 3D", "short_name": "Maniac 3D", "lang": "de", "start_url": "./", "scope": "./", "display": "fullscreen", "background_color": "#120c09", "theme_color": "#17100c", "icons": [{ "src": "symbol.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

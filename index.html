@@ -6,29 +6,54 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#17100c">
 <title>Maniac Forums RPG 3D</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="symbol.svg">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="stil.css">
 <script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
 </head>
 <body>
+<div id="wrap"><canvas id="cv" width="320" height="240" hidden></canvas><div id="crt" hidden></div></div>
 <canvas id="bild" aria-label="Maniac Forums RPG 3D, Spielfläche"></canvas>
+<div id="blitz"></div>
+<div id="schilder"></div>
 <div id="ort"></div>
 <div id="marke" hidden></div>
+<div id="konto" hidden></div>
+<div id="fps" hidden></div>
+<div id="leiste" hidden><button data-t="back">Menü</button><button data-t="map">Karte</button><button data-t="log">Quests</button></div>
 <button id="reden" hidden></button>
-<div id="gespraech" hidden role="dialog" aria-live="polite"><div id="wer"></div><p id="text"></p><div id="wahl"></div><span id="weiter">▼</span></div>
-<div id="fps"></div>
 <div id="stick"><i></i></div>
+<div id="titel" hidden><h1>Maniac Forums</h1><p>RPG</p></div>
+<div id="kampf" hidden><div id="gruppe"></div></div>
+<div id="schwarz"></div>
+<div id="ebenen" hidden></div>
+<div id="menues"></div>
+<div id="meldung" hidden></div>
+<div id="gespraech" hidden role="dialog" aria-live="polite"><div id="wer"></div><p id="text"></p><div id="wahl"></div><span id="weiter">▼</span></div>
+<div id="toast" role="status"></div>
 <button id="zahn" aria-label="Einstellungen">⚙</button>
 <div id="tafel" hidden>
-<h2>Einstellungen</h2>
-<div class="reihe" data-w="stufe"><b>Grafik</b><button data-v="auto">Auto</button><button data-v="niedrig">Niedrig</button><button data-v="mittel">Mittel</button><button data-v="hoch">Hoch</button></div>
-<div class="reihe" data-w="ton"><b>Ton</b><button data-v="1">An</button><button data-v="0">Aus</button></div>
+<h2>Grafik</h2>
+<div class="reihe" data-w="stufe"><b>Stufe</b><button data-v="auto">Auto</button><button data-v="niedrig">Niedrig</button><button data-v="mittel">Mittel</button><button data-v="hoch">Hoch</button></div>
 <div class="reihe" data-w="fps"><b>Bildrate</b><button data-v="1">Zeigen</button><button data-v="0">Verbergen</button></div>
 <div class="reihe"><button id="messen">Tempo messen (20 s)</button><button id="zu">Zurück</button></div>
 <p id="ergebnis"></p>
 <p id="hilfe"></p>
 </div>
 <div id="laden"><h1>Maniac Forums RPG</h1><p id="ladetext">Die Startseite wird geladen …</p><div><i id="balken"></i></div></div>
+<script src="js/vorher.js"></script>
+<script src="spiel/core.js"></script>
+<script src="spiel/art.js"></script>
+<script src="spiel/data.js"></script>
+<script src="spiel/world.js"></script>
+<script src="spiel/dungeon.js"></script>
+<script src="spiel/battle.js"></script>
+<script src="spiel/npcs.js"></script>
+<script src="spiel/story.js"></script>
+<script src="spiel/maps.js"></script>
+<script src="spiel/politik.js"></script>
+<script src="spiel/main.js"></script>
+<script src="js/anzeige.js"></script>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

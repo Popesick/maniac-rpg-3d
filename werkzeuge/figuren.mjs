@@ -23,7 +23,7 @@ for (const i of sk.joints) for (const c of S.j.nodes[i].children || []) if (knot
 const arm = doc.createNode('Skelett'); sz.addChild(arm); arm.addChild(knoten[sk.joints[NAMEN.indexOf('root')]]);
 const skin = doc.createSkin('haut').setInverseBindMatrices(doc.createAccessor().setType('MAT4').setArray(new Float32Array(ibm)).setBuffer(buf)); for (const i of sk.joints) skin.addJoint(knoten[i]);
 // filter(gewicht: Name -> Summe) entscheidet je Ecke, ob sie bleibt
-const ZIELZAHL = { haende: 1300, augen: 260, brauen: 420, b_fuesse: 1300, w_stiefel: 2400, w_arme: 1500, b_rumpf: 2400, w_rumpf: 2300 };
+const ZIELZAHL = { haende: 1300, augen: 260, brauen: 420, b_fuesse: 1300, w_stiefel: 2400, w_arme: 1500, b_rumpf: 2400, w_rumpf: 2300, fkopf: 2600, haar_dutt: 1500 };
 function teil(name, datei, mat, filter) {
   const D = lies(datei), s = D.j.skins[0], jn = s.joints.map(i => D.j.nodes[i].name), ib = D.acc(s.inverseBindMatrices), um = jn.map(n => NAMEN.indexOf(n));
   const M = jn.map((n, i) => mul(inv(IB[um[i]]), Array.from(ib.subarray(i * 16, i * 16 + 16)))); // Bindelage dieser Datei -> gemeinsame Bindelage
@@ -40,12 +40,13 @@ function teil(name, datei, mat, filter) {
 }
 const summe = (g, re) => Object.entries(g).reduce((a, [k, w]) => a + (re.test(k) ? w : 0), 0), M_ = KOERPER + 'Superhero_Male_FullBody.gltf';
 teil('kopf', M_, 'MI_Superhero_Male', g => summe(g, /^(Head|neck_01)$/) > .5); teil('haende', M_, 'MI_Superhero_Male', g => summe(g, /^(hand|index|middle|pinky|ring|thumb|lowerarm)_/) > .85);
+const F_ = KOERPER + 'Superhero_Female_FullBody.gltf'; teil('fkopf', F_, 'MI_Superhero_Female', g => summe(g, /^(Head|neck_01)$/) > .5); teil('faugen', F_, 'MI_Eyes'); teil('fbrauen', HAAR + 'Eyebrows_Female.gltf');
 teil('augen', M_, 'MI_Eyes'); teil('brauen', HAAR + 'Eyebrows_Regular.gltf');
-for (const [n, f] of [['haar_scheitel', 'Hair_SimpleParted'], ['haar_kurz', 'Hair_Buzzed'], ['haar_lang', 'Hair_Long'], ['bart', 'Hair_Beard']]) teil(n, HAAR + f + '.gltf');
+for (const [n, f] of [['haar_scheitel', 'Hair_SimpleParted'], ['haar_kurz', 'Hair_Buzzed'], ['haar_lang', 'Hair_Long'], ['haar_dutt', 'Hair_Buns'], ['bart', 'Hair_Beard']]) teil(n, HAAR + f + '.gltf');
 for (const [n, f] of [['b_arme', 'Peasant_Arms'], ['b_rumpf', 'Peasant_Body'], ['b_fuesse', 'Peasant_Feet'], ['b_beine', 'Peasant_Legs'], ['w_arme', 'Ranger_Arms'], ['w_rumpf', 'Ranger_Body'], ['w_gurte', 'Ranger_Body_Belts'], ['w_beine', 'Ranger_Legs'], ['w_stiefel', 'Ranger_Feet_Boots'], ['w_kapuze', 'Ranger_Head_Hood']]) teil(n, KLEID + 'Male_' + f + '.gltf');
 // Animationen: nur Drehungen (Knochenlängen bleiben die der Figur), dazu die Hüftbewegung
 const A = lies(ANIM), hoehe = d => { const n = d.j.nodes.find(n => n.name === 'pelvis'); return Math.hypot(...n.translation); }, ver = hoehe(S) / hoehe(A);
-for (const [neu, alt] of [['stehen', 'Idle_Loop'], ['gehen', 'Walk_Loop'], ['laufen', 'Jog_Fwd_Loop'], ['reden', 'Idle_Talking_Loop']]) {
+for (const [neu, alt] of [['stehen', 'Idle_Loop'], ['gehen', 'Walk_Loop'], ['laufen', 'Jog_Fwd_Loop'], ['reden', 'Idle_Talking_Loop'], ['kampf', 'Sword_Idle'], ['schlag', 'Punch_Cross'], ['hieb', 'Sword_Attack'], ['zauber', 'Spell_Simple_Shoot'], ['treffer', 'Hit_Chest'], ['tod', 'Death01'], ['sitzen', 'Sitting_Idle_Loop'], ['jubel', 'Dance_Loop']]) {
   const a = A.j.animations.find(a => a.name === alt), an = doc.createAnimation(neu), T = {};
   for (const c of a.channels) { const name = A.j.nodes[c.target.node].name, i = NAMEN.indexOf(name), pfad = c.target.path; if (i < 0 || pfad === 'scale' || (pfad === 'translation' && name !== 'pelvis')) continue; const s = a.samplers[c.sampler], t = T[s.input] ||= doc.createAccessor().setType('SCALAR').setArray(new Float32Array(A.acc(s.input))).setBuffer(buf), w = new Float32Array(A.acc(s.output)); if (pfad === 'translation') for (let k = 0; k < w.length; k++) w[k] *= ver;
     const sa = doc.createAnimationSampler().setInput(t).setOutput(doc.createAccessor().setType(pfad === 'rotation' ? 'VEC4' : 'VEC3').setArray(w).setBuffer(buf)).setInterpolation(s.interpolation || 'LINEAR'); an.addSampler(sa).addChannel(doc.createAnimationChannel().setTargetNode(knoten[sk.joints[i]]).setTargetPath(pfad).setSampler(sa)); }

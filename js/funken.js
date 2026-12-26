@@ -1,5 +1,5 @@
 // Alle Teilchen in zwei Zeichenaufrufen: leuchtend (Flammen, Glut, Lichthöfe, Schwebstoffe) und deckend (Wassertropfen, Laub, Nebelfetzen). Bewegung rechnet die Grafikkarte.
-import * as THREE from 'three'; import { stufe } from './stufen.js'; import { FACKELN, BRUNNEN, HAUS, zufall } from './karte.js'; import { FEUER } from './brunnen.js'; import { uZeit } from './stoffe.js';
+import * as THREE from 'three'; import { stufe } from './stufen.js'; import { zufall, wx, wz } from './karte.js'; import { FEUER } from './brunnen.js'; import { uZeit } from './stoffe.js';
 const ART = { flamme: 0, glut: 1, hof: 2, staub: 3, wasser: 4, laub: 5, nebel: 6 };
 const VS = `attribute vec4 aStart; attribute vec4 aArt; uniform float uZeit, uHoehe; varying vec4 vF; varying float vA, vS;
 void main() { float art = aArt.x, s = aArt.y, gr = aArt.z, d = aArt.w, t = fract( uZeit / d + s ); vec3 p = aStart.xyz; float a = 1.; vec3 f = vec3( 1. ); vA = art; vS = s; float q = s * 6.283;
@@ -17,14 +17,17 @@ const FS = `varying vec4 vF; varying float vA, vS; uniform float uZeit; void mai
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
-export function funken(k, fenster) {
+// flammen: weitere Feuer in Innenräumen [x, y, z, Größe]
+export function funken(k, fenster, flammen = []) {
+  const T = k.thema, bx = k.w * .75, bz = k.h * .75, mx = wx(k.w / 2 - .5), mz = wz(k.h / 2 - .5), viel = Math.min(2.2, k.w * k.h / 1920), BRUNNEN = k.brunnen;
   const r = zufall(9), hell = [], deck = [], z = n => Math.round(n * stufe.funken), neu = (l, art, n, f) => { for (let i = 0; i < n; i++) { const [x, y, zz, w = 0, g, d] = f(i); l.push([x, y, zz, w, ART[art], r(), g, d]); } };
-  for (const [x, zz] of FACKELN) { const y = k.hoehe(x, zz) + FEUER; neu(hell, 'flamme', z(11), () => [x, y - .08, zz, 0, .36 + r() * .14, .55 + r() * .4]); neu(hell, 'glut', z(8), () => [x, y, zz, 0, .035 + r() * .02, 1.6 + r() * 1.8]); neu(hell, 'hof', 1, () => [x, y + .15, zz, .34, 2.3, 1]); }
+  for (const [x, zz] of k.feuer) { const y = k.hoehe(x, zz) + FEUER; neu(hell, 'flamme', z(11), () => [x, y - .08, zz, 0, .36 + r() * .14, .55 + r() * .4]); neu(hell, 'glut', z(8), () => [x, y, zz, 0, .035 + r() * .02, 1.6 + r() * 1.8]); neu(hell, 'hof', 1, () => [x, y + .15, zz, .34, 2.3, 1]); }
+  for (const [x, y, zz, g] of flammen) { neu(hell, 'flamme', z(6), () => [x, y, zz, 0, (.2 + r() * .1) * g, .5 + r() * .35]); neu(hell, 'hof', 1, () => [x, y + .1, zz, .3, 1.7 * g, 1]); }
   for (const [x, y, zz, g] of fenster) neu(hell, 'hof', 1, () => [x, y, zz, .16, g * .8, 1]);
-  neu(hell, 'staub', z(90), () => [(r() - .5) * 44 - 4, .4 + r() * 3.2, (r() - .5) * 34 - 2, 0, .035 + r() * .03, 9 + r() * 9]);
-  neu(deck, 'wasser', z(130), () => [BRUNNEN.x, 1.92, BRUNNEN.z, .95 + r() * .65, .045 + r() * .035, .8 + r() * .12]); neu(deck, 'wasser', z(40), () => [BRUNNEN.x, 2.45, BRUNNEN.z, .45 + r() * .3, .04, .62]);
-  neu(deck, 'laub', z(26), () => [(r() - .5) * 46 - 4, 6 + r() * 2, (r() - .5) * 38, 6 + r() * 2.2, .11 + r() * .05, 9 + r() * 8]);
-  neu(deck, 'nebel', stufe.nebelfetzen, () => [(r() - .5) * 46, .8 + r() * .5, (r() - .5) * 36 - 4, 0, 8 + r() * 5, 34 + r() * 25]);
+  neu(hell, 'staub', z(T.staub * (k.raum ? 1 : viel)), () => [mx + (r() - .5) * bx * 2, .4 + r() * 3.2, mz + (r() - .5) * bz * 2, 0, .035 + r() * .03, 9 + r() * 9]);
+  if (BRUNNEN) neu(deck, 'wasser', z(130), () => [BRUNNEN.x, 1.92, BRUNNEN.z, .95 + r() * .65, .045 + r() * .035, .8 + r() * .12]); if (BRUNNEN) neu(deck, 'wasser', z(40), () => [BRUNNEN.x, 2.45, BRUNNEN.z, .45 + r() * .3, .04, .62]);
+  neu(deck, 'laub', z(T.laub * viel), () => [mx + (r() - .5) * bx * 2, 6 + r() * 2, mz + (r() - .5) * bz * 2, 6 + r() * 2.2, .11 + r() * .05, 9 + r() * 8]);
+  neu(deck, 'nebel', k.raum ? 0 : stufe.nebelfetzen, () => [mx + (r() - .5) * bx * 1.5, .8 + r() * .5, mz + (r() - .5) * bz * 1.5, 0, 8 + r() * 5, 34 + r() * 25]);
   const uHoehe = { value: 1 }, bau = (l, add) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(l.flatMap(e => e.slice(0, 3)), 3)); g.setAttribute('aStart', new THREE.Float32BufferAttribute(l.flatMap(e => e.slice(0, 4)), 4)); g.setAttribute('aArt', new THREE.Float32BufferAttribute(l.flatMap(e => e.slice(4)), 4)); const p = new THREE.Points(g, new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: FS, uniforms: { uZeit, uHoehe }, transparent: true, depthWrite: false, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending })); p.frustumCulled = false; p.renderOrder = add ? 3 : 2; return p; };
-  const g = new THREE.Group(); g.add(bau(deck, false), bau(hell, true)); g.groesse = h => { uHoehe.value = h; }; return g;
+  const g = new THREE.Group(); if (deck.length) g.add(bau(deck, false)); if (hell.length) g.add(bau(hell, true)); g.groesse = h => { uHoehe.value = h; }; return g;
 }

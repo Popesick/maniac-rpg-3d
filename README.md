@@ -2,7 +2,9 @@
 
 Das Maniac Forums RPG in stilisiertem 3D. Bisher gibt es nur eine Probeszene: die Startseite am Abend mit Brunnen, Anmeldebüro, Newbie und Slapshot. Plan und Grenzen: [PLAN.md](PLAN.md), Quellen: [CREDITS.md](CREDITS.md).
 
-## Starten
+Im Browser spielen: https://popesick.github.io/maniac-rpg-3d/
+
+## Lokal starten
 
     python3 -m http.server 8033
 

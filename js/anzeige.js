@@ -4,7 +4,7 @@
    Zeichenfunktionen (o.draw, Ebenen aus push) laufen im Mitschnitt: Statt Pixel zu malen, sammeln text, bar und dosBox Zeilen, die als lesbare Tafel erscheinen.
    Buehne ist die 3D-Seite (js/main.js); bis sie da ist, nimmt der Stellvertreter die Aufrufe entgegen. */
 let Buehne = new Proxy({ laedt: false }, { get: (o, k) => k in o ? o[k] : () => {} });
-const GEBAUT = new Set(['start', 'buero', 'laden', 'gasthaus', 'turm', 'dschungel']); // Karten, die es in 3D schon gibt
+const GEBAUT = new Set(['start', 'buero', 'laden', 'gasthaus', 'turm', 'dschungel', 'urwald', 'wueste', 'friedhof', 'sumpf', 'offtopic', 'relaunch', 'kultur', 'bots', 'faden', 'arena_slap', 'arena_flo', 'arena_levi', 'arena_rocco', 'arena_sui', 'politik1', 'politik2', 'politik3']); // Karten, die es in 3D schon gibt
 const el = (art, klasse, inhalt) => { const e = document.createElement(art); if (klasse) e.className = klasse; if (inhalt !== undefined) e.textContent = inhalt; return e; };
 const $1 = i => document.getElementById(i), sicher = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 const fett = s => { let an = false, h = ''; for (const t of sicher(s).split('~')) { h += an ? `<b>${t}</b>` : t; an = !an; } return h; };
@@ -54,6 +54,7 @@ const STEUERUNG = () => GROB ? 'Linke Bildhälfte: Finger auflegen und ziehen, u
 function tippHtml(s, n) { let k = 0, an = false, h = '', zu = false; for (const c of s) { if (k === n && !zu) { zu = true; h += (an ? '</b>' : '') + '<span class="noch">' + (an ? '<b>' : ''); } if (c === '~') { an = !an; h += an ? '<b>' : '</b>'; continue; } k++; h += sicher(c); } return h + (an ? '</b>' : '') + (zu ? '</span>' : ''); }
 async function say(who, txt, o = {}) {
   if (!who && /^(Steuerkreuz: bewegen|Pfeiltasten\/WASD: bewegen)/.test(txt)) txt = STEUERUNG(); // die 32er-Tasten gibt es hier nicht
+  txt = String(txt).replace('Im Dungeon gilt: links/rechts drehen, hoch vorwärts, runter zurück. ~M~ öffnet die Automap.', 'Im Dungeon zeigt die Karte nur, was du schon gesehen hast.');
   const p = NAMEVON(who), kasten = $1('gespraech'), pages = seiten(fill(txt)); Buehne.spricht(who, p);
   for (let i = 0; i < pages.length; i++) {
     const s = pages[i], total = tlen(s); G.chars += total; const L = push({ dom: 1, n: 0 }); $1('wer').textContent = p ? p.n : ''; $1('wahl').replaceChildren(); kasten.hidden = false; kasten.className = 'tippt';
@@ -93,17 +94,19 @@ function partyPanel() {
   dosBox(0, 0, W, H, 'Gruppe'); S.party.forEach((k, i) => { const y = 20 + i * 42, q = stats(k), e = S.mem[k]; text(nameOf(k), 10, y, C.y); text(MEM[k].r, 150, y, C.g); text(`${e.hp}/${q.hp} NV`, 10, y + 12); bar(80, y + 15, 70, e.hp, q.hp, C.N); text(`${e.mp}/${q.mp} BB`, 160, y + 12, C.C); bar(236, y + 15, 70, e.mp, q.mp, C.B); });
   text('Account #' + acct(), 10, 192, C.C); text('Stufe ' + S.lv, 150, 192, C.C); text(S.gold + ' Klicks', 10, 204, C.y); text('Zeit ' + playTime(), 150, 204, C.g); if (S.lv < MAXLV) text('EP ' + S.xp + '/' + xpFor(S.lv), 10, 216, C.g);
 }
+const DUNGEON = { weg: '#9a8a72', frei: '#6a5a4a', wald: '#2c2018', haus: '#2c2018' }, KARTENFARBE = { wueste: { frei: '#8a7048', wald: '#4a3820', weg: '#b89a68' }, friedhof: { frei: '#3c444c', wald: '#1c2028', weg: '#80868e' }, sumpf: { frei: '#4a4a2c', wald: '#1f2414', weg: '#8a7448', wasser: '#33402a' }, offtopic: { frei: '#6a3a2c', wald: '#2c1612', weg: '#b08a60', wasser: '#d0581c' }, relaunch: { frei: '#8a8894', wald: '#4a4856', weg: '#c0bcc8', wasser: '#0c0a12' }, kultur: DUNGEON, bots: { weg: '#7a90a4', frei: '#4a5866', wald: '#1a2028', haus: '#1a2028' }, faden: DUNGEON, amt: DUNGEON, studio: { weg: '#6a62a0', frei: '#6a62a0', haus: '#1c1a28' }, brand: { weg: '#a06048', frei: '#a06048', haus: '#2a1410' } };
+const gesehen = e => !World.m.d.fp || FP.fog()[e.y * World.m.w + e.x] === '1';
 // Grundriss einer Karte, s Bildpunkte je Feld (große Karte und Minikarte)
 function kartenBild(M, s) {
   const c = mk(M.w * s, M.h * s), z = c.getContext('2d'), F = { wasser: '#23363f', haus: '#8a5a3a', weg: M.d.room ? '#6b5a48' : '#8d7f6c', frei: '#4a5230', wald: '#1d2415', wand: '#2a1c14' };
-  for (let y = 0; y < M.h; y++) for (let x = 0; x < M.w; x++) { const i = y * M.w + x, o = M.o[i]; z.fillStyle = o === 'wasser' ? F.wasser : /^dach|wand/.test(o || '') ? M.d.room ? F.wand : F.haus : o ? M.d.room ? '#4d3524' : F.wald : M.g[i] === M.d.path || M.d.room ? F.weg : F.frei; z.fillRect(x * s, y * s, s + 1, s + 1); }
+  Object.assign(F, KARTENFARBE[M.id] || KARTENFARBE[M.d.stil]); const nebel = M.d.fp && FP.fog(M.id);
+  for (let y = 0; y < M.h; y++) for (let x = 0; x < M.w; x++) { const i = y * M.w + x, o = M.o[i]; if (nebel && nebel[i] !== '1') continue; z.fillStyle = o === 'wasser' ? F.wasser : /^dach|wand/.test(o || '') ? M.d.room ? F.wand : F.haus : o ? M.d.room ? '#4d3524' : F.wald : M.g[i] === M.d.path || M.d.room ? F.weg : F.frei; z.fillRect(x * s, y * s, s + 1, s + 1); }
   return c;
 }
 async function mapScreen() {
-  if (World.m.d.fp) return;
   const M = World.m, s = Math.max(6, Math.floor(620 / Math.max(M.w, M.h))), c = kartenBild(M, s), z = c.getContext('2d');
   const dot = (e, f, r) => { z.fillStyle = '#0c0805'; z.beginPath(); z.arc((e.x + .5) * s, (e.y + .5) * s, r + 2, 0, 7); z.fill(); z.fillStyle = f; z.beginPath(); z.arc((e.x + .5) * s, (e.y + .5) * s, r, 0, 7); z.fill(); };
-  for (const e of World.ents) { if (e.k === 'npc') dot(e, '#f4ead6', s * .35); if (e.k === 'link') dot(e, linkOpen(e) === true ? '#7fc6d8' : '#c8503c', s * .5); if (e.k === 'save') dot(e, '#5f8ee8', s * .5); } for (const k of World.marks()) dot(k.e, k.main ? '#ffcf5a' : '#d987c8', s * .75);
+  for (const e of World.ents) { if (!gesehen(e)) continue; if (e.k === 'npc') dot(e, '#f4ead6', s * .35); if (e.k === 'link') dot(e, linkOpen(e) === true ? '#7fc6d8' : '#c8503c', s * .5); if (e.k === 'save') dot(e, '#5f8ee8', s * .5); } for (const k of World.marks()) dot(k.e, k.main ? '#ffcf5a' : '#d987c8', s * .75);
   z.save(); z.translate((World.x + .5) * s, (World.y + .5) * s); z.rotate({ up: 0, right: 1.571, down: 3.142, left: -1.571 }[World.dir]); z.fillStyle = '#fff'; z.strokeStyle = '#7a1c10'; z.lineWidth = 3; z.beginPath(); z.moveTo(0, -s); z.lineTo(s * .7, s * .8); z.lineTo(0, s * .4); z.lineTo(-s * .7, s * .8); z.closePath(); z.stroke(); z.fill(); z.restore();
   const L = push({ dom: 1 }), r = el('div', 'menue karte'), b = el('div', 'blatt'), x = el('button', 'zu', '×'), leg = el('div', 'legende'); let zu = false; x.setAttribute('aria-label', 'Schließen'); r.onclick = () => { zu = true; }; b.append(el('h3', '', M.d.n), x, c, leg); for (const [t, f] of [['Du', '#fff'], ['Ziel', '#ffcf5a'], ['Nebenziel', '#d987c8'], ['Ausgang', '#7fc6d8'], ['noch zu', '#c8503c'], ['Lesezeichen', '#5f8ee8']]) { const q = el('span', '', t); q.style.setProperty('--f', f); leg.append(q); } r.append(b); $1('menues').append(r);
   try { for (;;) { await frame(); if (zu || hit('ok') || hit('back') || hit('map')) return; } } finally { drop(L); r.remove(); }
@@ -157,3 +160,5 @@ World.update = function () {
 };
 { const alt = go; go = async (map, pt, snd) => { if (GEBAUT.has(map)) return alt(map, pt, snd); sfx('no'); await say(null, `Der Weg nach „${MAPS[map].n}“ ist frei, aber in der 3D-Fassung wird dort noch gebaut. Bis dahin: zurück ins bekannte Forum.`); }; }
 { const alt = title; title = async () => { Buehne.titel(true); await alt(); Buehne.titel(false); }; }
+// Politik-Forum: In 3D wird die Kamera gewirbelt statt der Ich-Ansicht; nach einem Sturz steht die Gruppe am neuen Ort
+{ const rein = FP.enter; FP.enter = function (neu) { rein.call(this, neu); Buehne.versetzt(); }; ACT.dreher = async () => { sfx('spell'); const w = (rnd(2) ? 1 : -1) * (1.6 + Math.random() * 3) / 26; for (let i = 0; i < 26; i++) { Buehne.wirbel(w); await wait(1); } toast('Drehtür-Argument! Wo war noch mal vorn?'); }; }

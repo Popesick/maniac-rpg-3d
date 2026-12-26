@@ -8,6 +8,8 @@ export async function ladeModelle(schritt) {
   M.MI_Vine.map.flipY = false; for (const m of Object.values(M)) geteilt.add(m);
   for (const g of [dorf, moebel]) for (const o of g.scene.children) quelle[o.name] ||= o; for (const g of [dorf, moebel, wald]) g.scene.traverse(o => { if (o.isMesh) geteilt.add(o.geometry); });
 }
+// Teile eines Modells für Wiederholungen: [Geometrie, Material, Lage im Modell]
+export function teileVon(n) { const q = quelle[n], l = []; q.updateMatrixWorld(true); const inv = q.matrixWorld.clone().invert(); q.traverse(o => { if (o.isMesh) l.push([o.geometry, M[o.material.name] || o.material, inv.clone().multiply(o.matrixWorld)]); }); return l; }
 export const gibt = n => !!quelle[n];
 // Einzelnes Modell als eigene Gruppe (Häuser: eigene Hüllkugeln, damit unsichtbare Teile wegfallen)
 export function stueck(n, x = 0, y = 0, z = 0, w = 0, s = 1) { const g = quelle[n].clone(); g.traverse(o => { if (o.isMesh) { o.material = M[o.material.name] || o.material; o.castShadow = o.material !== M.MI_WindowGlass; o.receiveShadow = true; } }); g.position.set(x, y, z); g.rotation.y = w; g.scale.setScalar(s); g.updateMatrixWorld(true); g.traverse(o => { o.matrixAutoUpdate = false; }); return g; }

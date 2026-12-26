@@ -1,17 +1,17 @@
 # Plan
 
-Stand 26.12.2026: Schritte 1 und 2 sind fertig und warten auf Abnahme. Die Schritte 3 bis 6 beginnen erst danach.
+Stand 26.12.2026: Schritte 1 und 2 sind abgenommen, Schritte 3 bis 5 gebaut. Alle 23 Karten sind begehbar. Offen ist der Abschluss (Schritt 6).
 
 ## Was bleibt
 Story, Quests, Dialoge, Humor, Kampfwerte und rundenbasierte Regeln kommen unverändert aus maniac-rpg-32. Karten behalten Namen und Feldkoordinaten; dadurch lassen sich die Spielstand-Codes (`MFRPG1:…`) übernehmen. Eigene Speicherschlüssel (`mf3d_`), eigener Offline-Cache (`mf3d-…`). Beide alten Repos werden nur gelesen.
 
 ## Schritte
 1. **Fundament (fertig):** Regeln, Story und Texte liegen wörtlich in `spiel/` (geprüft mit `werkzeuge/uebernehmen.mjs`). `js/anzeige.js` ersetzt nur, was zeichnet oder abfragt. Spielstand-Import, Menüs, Kartenwechsel, Offline-Cache.
-2. **Erster Abschnitt (fertig):** Startseite mit vier Häusern, alle vier von innen, Small Talk-Dschungel, erste Aufträge, Kampf mit Party. Wer in eine noch nicht gebaute Gegend will, bekommt einen Hinweis; Spielstände von dort starten auf der Startseite.
-3. **Figuren:** 36 Forenfiguren aus Baukasten, Frisuren, Bärten, Farben, Zubehör.
-4. **Welt:** die übrigen der 23 Karten, gebaut aus wenigen Bausätzen (Dorf, Wald, Verlies, Forum).
-5. **Gegner:** 53 Gegner aus 31 Grundformen, 7 Mod-Bosse, 9 Großformen.
-6. **Abschluss:** Durchspieltest in 3D, Test auf echten Handys. Veröffentlichung nur auf ausdrückliche Ansage.
+2. **Erster Abschnitt (fertig):** Startseite mit vier Häusern, alle vier von innen, Small Talk-Dschungel, erste Aufträge, Kampf mit Party.
+3. **Figuren (fertig):** alle Forenfiguren aus Baukasten, Frisuren, Bärten, Farben, Zubehör.
+4. **Welt (fertig):** alle 23 Karten. Jede Gegend hat eigene Farben, Böden und Hindernisse (`THEMA` in `js/karte.js`, `WUCHS` in `js/wald.js`, Bauteile in `js/bausteine.js`), fünf Bossräume und einen Kampfplatz je Gegend.
+5. **Gegner (fertig):** alle Gegner, Mods als Mensch und in ihrer zweiten Gestalt (`js/wesen.js`, `js/gegner.js`).
+6. **Abschluss:** Story am Stück in 3D spielen, neue Gegenden auf echten Handys testen, Feinschliff nach Rückmeldung.
 
 ## Was nicht geht, ehrlich
 - **Kein Dragon Age.** Stimmung und Kamera ja; Detailgrad, Mimik, Lippenbewegung und Zwischensequenzen eines großen Studios nein.
@@ -20,7 +20,7 @@ Story, Quests, Dialoge, Humor, Kampfwerte und rundenbasierte Regeln kommen unver
 - **Wenige Bewegungen.** Es gibt brauchbare freie Grundbewegungen, aber keine eigene für jeden Spezialangriff. Dort helfen Effekte und Kamera.
 - **„Hoch“ ist nichts für den schwachen PC** (8 Bilder/s). Auf einem Apple M5 läuft es mit 60 Bildern/s; eine starke PC-Grafikkarte ist noch nicht getestet.
 - **Erst ein echtes Handy gemessen.** Das Pixel 11 Pro schafft „hoch“ mit 60 Bildern/s, aber nur über 20 s. Ältere Handys und längeres Spielen (Wärme) sind offen.
-- **Mehr Daten.** Der jetzige Stand hat rund 9 MB Modelle und Texturen, das ganze Spiel grob geschätzt 30 bis 60 MB.
+- **Mehr Daten.** Rund 9 MB Modelle und Texturen. Die neuen Gegenden und Gegner entstehen fast ganz im Programm und brauchen kaum zusätzliche Dateien.
 
 ## Tempo
 Ziel laut Andreas (26.12.2026): 30 Bilder/s auf diesem schwachen Rechner, auf stärkeren entsprechend mehr. Nach oben begrenzt nur der Bildschirm.
@@ -48,9 +48,18 @@ Gemessen auf Surface mit i5-4300U / Intel HD 4400, feste Auflösung, Rundfahrt �
 
 Die Tabelle darüber stammt aus der Probeszene.
 
+### Neue Gegenden (26.12.2026, PC mittel, 1296×810, warm, 5 s je Ort)
+
+| Urwald | Wüste | Friedhof | Sumpf | Off-Topic | Relaunch | Kultur | Bots | Ur-Thread | Politik 1 / 2 / 3 |
+|---|---|---|---|---|---|---|---|---|---|
+| 39 | 47 | 30 | 41 | 34 | 45 | 47 | 44 | 38 | 45 / 35 / 39 |
+
+Handy hochkant, simuliert, niedrig: Friedhof 59, Kultur 54, Politik 3 58. Der Friedhof liegt am PC genau am Ziel, ohne Reserve. Bossräume und Kämpfe in den neuen Gegenden sind nicht gemessen.
+
 ## Bewusste Unterschiede zur 32er-Fassung
 - Freies Laufen statt Kachelschritte; Zufallskämpfe und Ausgänge zählen weiter nach Kacheln.
-- Der Text unter „Steuerung“ und die Hinweise auf noch nicht gebaute Gegenden sind neu. Alles andere ist wortgleich.
+- Der Text unter „Steuerung“ und ein Satz im Politik-Forum (die Ich-Steuerung gibt es nicht mehr) sind neu. Alles andere ist wortgleich.
+- Das Politik-Forum wird von schräg oben gespielt statt aus der Ich-Sicht. Wände vor der Figur werden auf Kniehöhe gekappt, die Karte deckt sich weiter erst beim Laufen auf. Drehtüren wirbeln die Kamera herum.
 - Schrittgeräusche kommen, wenn in der Bewegung ein Fuß aufsetzt.
 - Bei Schildern, Türen und Erzähltexten bleibt das Bild stehen. Nur im Gespräch mit einer Figur fährt die Kamera heran.
 - Minikarte oben rechts (Norden oben, 19×19 Felder, am Handy 15×15 und kleiner); Antippen öffnet die große Karte.

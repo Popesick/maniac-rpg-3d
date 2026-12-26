@@ -14,7 +14,7 @@ Die Lizenzen wurden vor der Verwendung geprüft: bei Quaternius anhand der Lizen
 | [Three.js](https://threejs.org) r188 | MIT, siehe `lib/LICENSE` | 3D-Darstellung |
 | Maniac Forums RPG 32 (eigenes Projekt) | MIT | Regeln, Story, Karten, Texte, Klänge |
 
-Selbst gebaut (kein fremdes Modell): Brunnen, Fackeln, Schild, Gras, Partikel, Cap, Brille, Stirnband, Lesezeichen, Fernseher, Teppiche, Grußbot, Lachpilz, Affe, Amboss, Trollköpfe.
+Selbst gebaut (kein fremdes Modell): Brunnen, Fackeln, Schild, Gras, Partikel, Cap, Brille, Stirnband, Lesezeichen, Fernseher, Teppiche, Trollköpfe, alle nichtmenschlichen Gegner und Bossgestalten, Kakteen, Grabsteine, Regal-, Metall-, Amts-, Studio- und Ziegelwände, gemalte Böden, Marktstände, Obelisken, Server, Auto, Schalter.
 
 Die Modelle wurden verkleinert, zusammengefasst und umgefärbt (`werkzeuge/`). Gesichter sind Platzhalter aus dem Baukasten und bilden niemanden ab.
 Aus Dragon Age wurden keine Inhalte, Namen, Logos oder Dateien übernommen.

@@ -48,12 +48,14 @@ const NAMEVON = who => who && (typeof who === 'string' ? NPC[who] || (who === 'h
 function seiten(s, n = 250) { const o = []; for (const p of s.split('\n')) { let l = ''; for (const w of p.split(' ')) { if (l && tlen(l) + tlen(w) + 1 > n) { const i = Math.max(l.lastIndexOf('. '), l.lastIndexOf('! '), l.lastIndexOf('? ')); if (i > n * .45) { o.push(l.slice(0, i + 1)); l = l.slice(i + 2) + ' ' + w; } else { o.push(l); l = w; } } else l = l ? l + ' ' + w : w; } o.push(l); }
   let auf = false; return o.map(l => { const p = auf ? '~' + l : l; if ((l.match(/~/g) || []).length % 2) auf = !auf; return p; }); }
 const STEUERUNG = () => GROB ? 'Linke Bildhälfte: Finger auflegen und ziehen, um zu laufen; weit ziehen heißt rennen. Rechte Hälfte: Kamera drehen, mit zwei Fingern zoomen. Steht jemand in der Nähe, erscheint ein Knopf mit dem Namen: ansprechen, öffnen, lesen. Oben: ~Menü~, ~Karte~, ~Quests~. Das ~Zahnrad~ stellt Grafik und Bildrate ein.' : 'Pfeiltasten/WASD: laufen. ~Umschalt~: rennen. ~Enter/Leertaste/E~: reden, bestätigen. ~X/Esc~: Menü, zurück. ~M~: Karte. ~Q~: Questlog. ~F~: Vollbild. Maus ziehen, ~Komma~ und ~Punkt~: Kamera drehen. Mausrad, ~Bild auf/ab~: zoomen. Das ~Zahnrad~ stellt Grafik und Bildrate ein.';
+// Die ersten n Zeichen sichtbar, der Rest unsichtbar (hält den Platz). Fett wird an der Grenze geschlossen und neu geöffnet, sonst endet das Unsichtbare schon beim </b>.
+function tippHtml(s, n) { let k = 0, an = false, h = '', zu = false; for (const c of s) { if (k === n && !zu) { zu = true; h += (an ? '</b>' : '') + '<span class="noch">' + (an ? '<b>' : ''); } if (c === '~') { an = !an; h += an ? '<b>' : '</b>'; continue; } k++; h += sicher(c); } return h + (an ? '</b>' : '') + (zu ? '</span>' : ''); }
 async function say(who, txt, o = {}) {
   if (!who && /^(Steuerkreuz: bewegen|Pfeiltasten\/WASD: bewegen)/.test(txt)) txt = STEUERUNG(); // die 32er-Tasten gibt es hier nicht
   const p = NAMEVON(who), kasten = $1('gespraech'), pages = seiten(fill(txt)); Buehne.spricht(who, p);
   for (let i = 0; i < pages.length; i++) {
     const s = pages[i], total = tlen(s); G.chars += total; const L = push({ dom: 1, n: 0 }); $1('wer').textContent = p ? p.n : ''; $1('wahl').replaceChildren(); kasten.hidden = false; kasten.className = 'tippt';
-    const mal = n => { let k = 0, an = false, h = ''; for (const c of s) { if (c === '~') { h += (an = !an) ? '<b>' : '</b>'; continue; } if (k++ === n) h += '<span class="noch">'; h += sicher(c); } $1('text').innerHTML = h + (n < total ? '</span>' : ''); };
+    const mal = n => { $1('text').innerHTML = tippHtml(s, n); };
     const sp = [.5, 1, 2][G.opt.text - 1] || 1; let a = 0; mal(0);
     while (L.n < total) { await frame(); a += sp; if (hit('ok') || hit('back')) { L.n = total; break; } const b = Math.floor(a); if (b > L.n) { L.n = b; mal(b); if (b % 3 === 0 && !G.norender) Snd.babble(p ? p.v || 260 : 520); } }
     mal(total);

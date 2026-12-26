@@ -1,8 +1,8 @@
 // Offline-Betrieb der installierten App: erst Netz (damit Updates sofort ankommen), sonst der letzte geladene Stand
-const NAME = 'mf3d-4'; // eigener Name: Die beiden älteren Spiele liegen auf derselben Domain
+const NAME = 'mf3d-5'; // eigener Name: Die beiden älteren Spiele liegen auf derselben Domain
 // Liste prüft test/alles.mjs gegen die Dateien im Ordner
 const DATEIEN = `./ stil.css symbol.svg manifest.webmanifest
-js/anzeige.js js/bausteine.js js/boden.js js/brunnen.js js/dinge.js js/effekte.js js/figur.js js/funken.js js/gegner.js js/kampf.js js/karte.js js/leute.js js/main.js js/minikarte.js js/modelle.js js/raum.js js/sachen.js js/stoffe.js js/stufen.js js/vorher.js js/wald.js js/wesen.js
+js/anzeige.js js/bausteine.js js/boden.js js/brunnen.js js/dinge.js js/effekte.js js/figur.js js/funken.js js/gegner.js js/kampf.js js/karte.js js/leute.js js/main.js js/minikarte.js js/modelle.js js/raum.js js/mauern.js js/verlies.js js/waffe.js js/sachen.js js/stoffe.js js/stufen.js js/vorher.js js/wald.js js/wesen.js
 spiel/art.js spiel/battle.js spiel/core.js spiel/data.js spiel/dungeon.js spiel/main.js spiel/maps.js spiel/npcs.js spiel/politik.js spiel/story.js spiel/world.js
 lib/loaders/GLTFLoader.js lib/three.core.js lib/three.module.js lib/utils/BufferGeometryUtils.js lib/utils/SkeletonUtils.js
 modelle/dorf.glb modelle/figuren.glb modelle/moebel.glb modelle/natur.glb

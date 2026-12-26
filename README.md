@@ -22,6 +22,7 @@ Brauchen Google Chrome und einen Ordner mit `playwright-core`:
     export PW=~/Projekte/maniac-rpg-32 ALT=~/Projekte/maniac-rpg-32
     node test/spiel.mjs pc|handy|quer 1|2      # echte Eingaben, zwei unabhängige Teile
     node test/alles.mjs 1 3                    # Import, Karten, Erreichbarkeit, Ränder (Teil 1 von 3)
+    node test/ich.mjs pc|handy                 # Ich-Sicht im Politik-Forum
     node test/maus.mjs                         # Mausblick im Vollbild, Minikarte
     node test/durchspielen.mjs haupt|alles     # Story und Regeln automatisch, ohne 3D
     node test/tempo.mjs pc|handy 10 mittel     # allein laufen lassen

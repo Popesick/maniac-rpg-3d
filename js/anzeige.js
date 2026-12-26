@@ -54,7 +54,7 @@ const STEUERUNG = () => GROB ? 'Linke Bildhälfte: Finger auflegen und ziehen, u
 function tippHtml(s, n) { let k = 0, an = false, h = '', zu = false; for (const c of s) { if (k === n && !zu) { zu = true; h += (an ? '</b>' : '') + '<span class="noch">' + (an ? '<b>' : ''); } if (c === '~') { an = !an; h += an ? '<b>' : '</b>'; continue; } k++; h += sicher(c); } return h + (an ? '</b>' : '') + (zu ? '</span>' : ''); }
 async function say(who, txt, o = {}) {
   if (!who && /^(Steuerkreuz: bewegen|Pfeiltasten\/WASD: bewegen)/.test(txt)) txt = STEUERUNG(); // die 32er-Tasten gibt es hier nicht
-  txt = String(txt).replace('Im Dungeon gilt: links/rechts drehen, hoch vorwärts, runter zurück. ~M~ öffnet die Automap.', 'Im Dungeon zeigt die Karte nur, was du schon gesehen hast.');
+  txt = String(txt).replace('Im Dungeon gilt: links/rechts drehen, hoch vorwärts, runter zurück. ~M~ öffnet die Automap.', (GROB ? 'Im Dungeon siehst du mit eigenen Augen: links laufen, rechts umsehen.' : 'Im Dungeon siehst du mit eigenen Augen: ~Pfeile~ links/rechts oder die Maus drehen den Blick, ~W~ und ~S~ laufen, ~A~ und ~D~ gehen seitwärts.') + ' Die Karte zeigt nur, was du schon gesehen hast.');
   const p = NAMEVON(who), kasten = $1('gespraech'), pages = seiten(fill(txt)); Buehne.spricht(who, p);
   for (let i = 0; i < pages.length; i++) {
     const s = pages[i], total = tlen(s); G.chars += total; const L = push({ dom: 1, n: 0 }); $1('wer').textContent = p ? p.n : ''; $1('wahl').replaceChildren(); kasten.hidden = false; kasten.className = 'tippt';

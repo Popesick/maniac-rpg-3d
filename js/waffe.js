@@ -1,0 +1,22 @@
+// Die ausgerüstete Waffe des Helden in der Ich-Sicht. Alles klein und dicht vor der Kamera, damit nichts in Wänden steckt.
+import * as THREE from 'three'; import { Haufen, lage } from './modelle.js';
+const zyl = (a, b, h, n = 10) => new THREE.CylinderGeometry(a, b, h, n), HAUT = '#c89878', AERMEL = '#cfc4ae';
+const faust = (h, x = 0, y = 0, z = 0, w = 0) => { h.form(new THREE.CapsuleGeometry(.17, .75, 4, 10).rotateX(Math.PI / 2 - .5), AERMEL, lage(x + .02, y - .36, z + .62, w)); h.form(new THREE.SphereGeometry(.17, 12, 9).scale(.95, .8, 1.1), HAUT, lage(x, y - .05, z + .08, w)); for (let i = 0; i < 4; i++) h.form(new THREE.CapsuleGeometry(.05, .12, 3, 7).rotateX(Math.PI / 2), HAUT, lage(x - .115 + i * .076, y + .06, z - .02, w, 1, .5)); h.form(new THREE.CapsuleGeometry(.05, .12, 3, 7).rotateZ(1), HAUT, lage(x - .15, y - .02, z + .02)); };
+const tastatur = (h, f, t, licht) => { h.kasten(1.5, .1, .56, f, lage(0, .1, -.3, .16, 1, .5, .1)); const m = lage(0, .1, -.3, .16, 1, .5, .1); for (let j = 0; j < 4; j++) for (let i = 0; i < 12; i++) h.kasten(.1, .06, .1, licht && (i * 5 + j * 3) % 7 === 0 ? licht : t, m.clone().multiply(lage(-.65 + i * .118, .07, -.19 + j * .125)), licht && (i * 5 + j * 3) % 7 === 0); faust(h, .5, -.08, .02); };
+const ART = {
+  w0: h => { faust(h); h.form(new THREE.CapsuleGeometry(.055, .32, 4, 8).rotateX(Math.PI / 2), HAUT, lage(-.05, .08, -.3, 0, 1, .15)); }, // Tippfinger
+  w1: h => tastatur(h, '#3a4a5a', '#8a9aa8'),
+  w2: h => { faust(h); h.form(zyl(.02, .02, 1), '#22222a', lage(-.1, .35, -.25, 0, 1, -.7)); h.form(new THREE.SphereGeometry(.2, 12, 9).scale(.8, .6, 1.3), '#b8b4a8', lage(-.1, .72, -.62, .2, 1, .6)); h.kasten(.02, .06, .2, '#50505a', lage(-.1, .84, -.72, .2, 1, .6)); },
+  w3: h => tastatur(h, '#1c1c24', '#4a4a58', '#ff5030'),
+  w4: h => { h.kasten(.9, .3, .6, '#2a2c38', lage(0, .05, -.3, .1, 1, .2)); h.form(zyl(.035, .035, .5), '#b0b4c0', lage(-.2, .4, -.35, 0, 1, 0, .2)); h.form(new THREE.SphereGeometry(.12, 12, 9), '#d83020', lage(-.26, .68, -.35)); for (let i = 0; i < 3; i++) h.form(zyl(.07, .07, .06), ['#ffc030', '#40b0e0', '#60d060'][i], lage(.08 + i * .15, .24, -.3)); faust(h, .42, -.1, .05); },
+  w5: h => { faust(h); h.form(zyl(.025, .025, .8, 6), '#8a7048', lage(-.1, .3, -.15, 0, 1, -.5)); h.kasten(.7, .56, .5, '#8a8678', lage(-.15, .72, -.6, .3, 1, .2, .15)); h.kasten(.54, .4, .02, '#40c0a0', lage(-.08, .74, -.35, .3, 1, .2, .15), 1); },
+  w6: h => { faust(h); h.form(zyl(.05, .05, 1.3), '#6a4a2c', lage(0, .4, -.15, 0, 1, -.25)); h.kasten(.8, .36, .38, '#8a8e98', lage(0, 1.02, -.32, .25, 1, -.25)); for (const s of [-1, 1]) h.kasten(.06, .42, .44, '#c8a040', lage(s * .36, 1.02, -.32 - s * .09, .25, 1, -.25)); },
+  w7: h => { h.kasten(.8, 1.05, .05, '#c8d4e0', lage(-.05, .35, -.35, .25, 1, -.35)); h.kasten(.7, .3, .06, '#c03020', lage(-.03, .66, -.45, .25, 1, -.35)); h.kasten(.6, .42, .06, '#e8c040', lage(-.05, .26, -.31, .25, 1, -.35)); faust(h, .3, -.12, -.05); },
+  w8: h => { faust(h); h.form(zyl(.06, .06, .95), '#2c4a9a', lage(-.02, .3, -.4, 0, 1, -.9)); h.form(zyl(.012, .06, .16), '#c8c8d0', lage(-.02, .64, -.83, 0, 1, -.9)); h.kasten(.03, .4, .03, '#d0b050', lage(-.02, .24, -.2, 0, 1, -.9)); },
+  w9: h => { faust(h, 0, -.1); h.form(zyl(.36, .1, .8, 16).rotateX(-Math.PI / 2), '#c84a28', lage(0, .28, -.45)); h.form(zyl(.385, .36, .07, 16).rotateX(-Math.PI / 2), '#e8dcc0', lage(0, .28, -.87)); h.form(zyl(.12, .12, .2, 12).rotateX(Math.PI / 2), '#3a3a42', lage(0, .28, .02)); h.kasten(.08, .28, .1, '#3a3a42', lage(0, .06, -.15)); }
+};
+export class Waffe {
+  constructor(kam, fertigen) { this.g = new THREE.Group(); this.g.visible = false; this.fertigen = fertigen; this.p = 0; this.s = 0; kam.add(this.g); }
+  zeit(dt, art, tempo, hoch, weg) { if (this.art !== art) { this.art = art; for (const c of [...this.g.children]) { this.g.remove(c); c.geometry.dispose(); } const h = new Haufen(); (ART[art] || ART.w0)(h); const f = h.fertig(false); this.fertigen(f); f.traverse(m => { m.frustumCulled = false; }); this.g.add(...f.children); }
+    this.p += dt * (2 + tempo * 1.7); this.s += ((weg ? 1 : 0) - this.s) * (1 - Math.exp(-dt * 8)); const a = Math.min(1, tempo / 3), x = Math.cos(this.p) * .007 * a, y = -Math.abs(Math.sin(this.p)) * .006 * a + Math.sin(this.p * .5) * .0009; this.g.visible = this.s < .95; this.g.scale.setScalar(.1); this.g.position.set((hoch ? .04 : .085) + x, -.106 + y - this.s * .12 - (hoch ? .03 : 0), -.2); this.g.rotation.set(0, .12, 0); }
+}

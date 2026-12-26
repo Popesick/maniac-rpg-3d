@@ -52,14 +52,14 @@ Die Tabelle darüber stammt aus der Probeszene.
 
 | Urwald | Wüste | Friedhof | Sumpf | Off-Topic | Relaunch | Kultur | Bots | Ur-Thread | Politik 1 / 2 / 3 |
 |---|---|---|---|---|---|---|---|---|---|
-| 39 | 47 | 30 | 41 | 34 | 45 | 47 | 44 | 38 | 45 / 35 / 39 |
+| 39 | 47 | 30 | 41 | 34 | 45 | 47 | 44 | 38 | 60 / 60 / 60 |
 
-Handy hochkant, simuliert, niedrig: Friedhof 59, Kultur 54, Politik 3 58. Der Friedhof liegt am PC genau am Ziel, ohne Reserve. Bossräume und Kämpfe in den neuen Gegenden sind nicht gemessen.
+Handy hochkant, simuliert, niedrig: Friedhof 59, Kultur 54, Politik 1 und 3 59 bis 60 (Ich-Sicht). Der Friedhof liegt am PC genau am Ziel, ohne Reserve. Kampf im Politik-Forum am PC: 59. Die übrigen Bossräume und Kämpfe in den neuen Gegenden sind nicht gemessen.
 
 ## Bewusste Unterschiede zur 32er-Fassung
 - Freies Laufen statt Kachelschritte; Zufallskämpfe und Ausgänge zählen weiter nach Kacheln.
-- Der Text unter „Steuerung“ und ein Satz im Politik-Forum (die Ich-Steuerung gibt es nicht mehr) sind neu. Alles andere ist wortgleich.
-- Das Politik-Forum wird von schräg oben gespielt statt aus der Ich-Sicht. Wände vor der Figur werden auf Kniehöhe gekappt, die Karte deckt sich weiter erst beim Laufen auf. Drehtüren wirbeln die Kamera herum.
+- Der Text unter „Steuerung“ und ein Satz zur Steuerung im Politik-Forum sind neu. Alles andere ist wortgleich.
+- Das Politik-Forum wird wie in der 32er-Fassung aus der Ich-Sicht gespielt, aber mit freiem Laufen und Umsehen: Pfeile oder W/S gehen, Pfeile links/rechts drehen, A/D seitwärts, Maus oder rechter Daumen sieht sich um. Man sieht die ausgerüstete Waffe in der Hand. Look: düsteres Science-Fiction-Höllen-Verlies mit eigenen, gemalten Texturen (`js/mauern.js`, `js/verlies.js`, `js/waffe.js`), nichts aus anderen Spielen übernommen. Kämpfe zeigen die Gruppe weiter von außen. Drehtüren wirbeln die Kamera herum.
 - Schrittgeräusche kommen, wenn in der Bewegung ein Fuß aufsetzt.
 - Bei Schildern, Türen und Erzähltexten bleibt das Bild stehen. Nur im Gespräch mit einer Figur fährt die Kamera heran.
 - Minikarte oben rechts (Norden oben, 19×19 Felder, am Handy 15×15 und kleiner); Antippen öffnet die große Karte.

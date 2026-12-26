@@ -17,4 +17,5 @@ Die Lizenzen wurden vor der Verwendung geprüft: bei Quaternius anhand der Lizen
 Selbst gebaut (kein fremdes Modell): Brunnen, Fackeln, Schild, Gras, Partikel, Cap, Brille, Stirnband, Lesezeichen, Fernseher, Teppiche, Trollköpfe, alle nichtmenschlichen Gegner und Bossgestalten, Kakteen, Grabsteine, Regal-, Metall-, Amts-, Studio- und Ziegelwände, gemalte Böden, Marktstände, Obelisken, Server, Auto, Schalter.
 
 Die Modelle wurden verkleinert, zusammengefasst und umgefärbt (`werkzeuge/`). Gesichter sind Platzhalter aus dem Baukasten und bilden niemanden ab.
-Aus Dragon Age wurden keine Inhalte, Namen, Logos oder Dateien übernommen.
+Wände, Böden, Decken, Lampen und die Waffen in der Hand im Politik-Forum sind selbst gemalt und gebaut (`js/mauern.js`, `js/verlies.js`, `js/waffe.js`).
+Aus Doom, Wolfenstein und Dragon Age wurden keine Inhalte, Namen, Logos oder Dateien übernommen.

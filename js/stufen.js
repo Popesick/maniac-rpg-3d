@@ -14,10 +14,12 @@ if (url.has('mit')) for (const s of Object.values(STUFEN)) Object.assign(s, JSON
 // Auto: Die Grafikkarte bestimmt Startstufe und Zielbildrate. Das Ziel ist eine Untergrenze, nach oben begrenzt nur der Bildschirm.
 const karte = () => { try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), n = String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context')?.loseContext(); return n; } catch { return ''; } };
 export const staerke = n => !n || /Intel.*HD Graphics|SwiftShader|llvmpipe/i.test(n) ? 'schwach' : /GeForce (RTX|GTX 1[06])|Radeon.* RX|Arc.* [AB]\d|Apple M\d/i.test(n) ? 'stark' : 'normal';
-const kraft = HANDY ? 'handy' : staerke(karte()), REIHE = ['niedrig', 'mittel', 'hoch'], gemerkt = speicher.get('auto');
-export const name = STUFEN[wahl] ? wahl : STUFEN[gemerkt] ? gemerkt : { handy: 'niedrig', schwach: 'mittel', normal: 'mittel', stark: 'hoch' }[kraft];
+// Neuere Handys schaffen mehr; mittel statt hoch schont Akku und Wärme
+export const handyStark = n => /PowerVR [CD]-Series|Adreno.* [78]\d\d|Immortalis|Mali-G7[1-9]\d|Apple GPU/i.test(n);
+const kraft = HANDY ? handyStark(karte()) ? 'handyStark' : 'handy' : staerke(karte()), REIHE = ['niedrig', 'mittel', 'hoch'], gemerkt = speicher.get('auto');
+export const name = STUFEN[wahl] ? wahl : STUFEN[gemerkt] ? gemerkt : { handy: 'niedrig', handyStark: 'mittel', schwach: 'mittel', normal: 'mittel', stark: 'hoch' }[kraft];
 export const stufe = STUFEN[name];
-export const ziel = kraft === 'handy' || kraft === 'schwach' ? 30 : 60;
+export const ziel = HANDY || kraft === 'schwach' ? 30 : 60;
 
 // Bildzeiten sammeln; passt die Auflösung an, wenn das Ziel verfehlt wird
 export class Takt {

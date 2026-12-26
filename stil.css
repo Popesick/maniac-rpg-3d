@@ -36,3 +36,4 @@ button:hover,button:focus-visible,button.an{background:#4a2c17;border-color:#d6a
 #laden i{display:block;height:100%;width:0;background:#d6a35c}
 @media (pointer:coarse){#reden{left:auto;right:max(20px,env(safe-area-inset-right));bottom:max(40px,env(safe-area-inset-bottom));transform:none;min-height:60px;padding:8px 22px}#fps{font-size:12px}}
 @media (max-height:480px){#gespraech{min-height:104px;padding:10px 18px 12px}#text,#wer{font-size:17px}#ort{font-size:24px}#wahl{flex-direction:row;flex-wrap:wrap}}
+@media (max-width:480px){.reihe[data-w]>b{flex:0 0 100%;width:100%}}

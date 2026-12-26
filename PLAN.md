@@ -19,13 +19,13 @@ Story, Quests, Dialoge, Humor, Kampfwerte und rundenbasierte Regeln kommen unver
 - **Figuren ähneln sich im Körperbau.** Die freien Pakete haben wenige Körper und Gesichter. Unterscheidbar werden sie über Haare, Bart, Kleidung, Farben und Zubehör, nicht über Gesichtszüge.
 - **Wenige Bewegungen.** Es gibt brauchbare freie Grundbewegungen, aber keine eigene für jeden Spezialangriff. Dort helfen Effekte und Kamera.
 - **„Hoch“ ist nichts für den Laptop** (8 Bilder/s) und auf einer starken Grafikkarte noch nicht getestet.
-- **Handy nur simuliert.** Die Werte unten entstanden mit der Grafik des Laptops. Ein echtes Handy kann schneller oder langsamer sein und bei Wärme drosseln.
+- **Erst ein echtes Handy gemessen.** Das Pixel 11 Pro schafft „hoch“ mit 60 Bildern/s, aber nur über 20 s. Ältere Handys und längeres Spielen (Wärme) sind offen.
 - **Mehr Daten.** Die Probeszene hat rund 5 MB Modelle und Texturen, das ganze Spiel grob geschätzt 30 bis 60 MB.
 
 ## Tempo
 Ziel laut Andreas (26.12.2026): 30 Bilder/s auf diesem schwachen Rechner, auf stärkeren entsprechend mehr. Nach oben begrenzt nur der Bildschirm.
 
-„Auto“ wählt nach Grafikkarte: schwach → mittel (Ziel 30), normal → mittel (Ziel 60), stark → hoch (Ziel 60), Handy → niedrig (Ziel 30). Wird das Ziel verfehlt, sinkt zuerst die Auflösung, beim nächsten Start die Stufe.
+„Auto“ wählt nach Grafikkarte: schwach → mittel (Ziel 30), normal → mittel (Ziel 60), stark → hoch (Ziel 60), neueres Handy → mittel, sonst niedrig (Ziel 30). Wird das Ziel verfehlt, sinkt zuerst die Auflösung, beim nächsten Start die Stufe.
 
 Gemessen auf Surface mit i5-4300U / Intel HD 4400, feste Auflösung, Rundfahrt über den Platz, 10 s nach 12 s Aufwärmen (kalt ist der Chip schneller):
 
@@ -36,6 +36,7 @@ Gemessen auf Surface mit i5-4300U / Intel HD 4400, feste Auflösung, Rundfahrt �
 | PC | hoch | 2160×1350 | 8 | 7 |
 | Handy hochkant, simuliert (Pixel 7) | **niedrig (Auto)** | 576×1172 | **59** | 30 |
 | Handy quer, simuliert (Pixel 7) | **niedrig (Auto)** | 1380×576 | **47** | 30 |
+| **Google Pixel 11 Pro, echt** (PowerVR CXTP-48-1536), hochkant, 20 s, Messung von Andreas | hoch | 1078×1963 | **59,7** | 40 |
 
 ## Abweichungen in der Probeszene
 Slapshot steht im Original in der Arena, hier auf der Startseite. Statt der drei weiteren Häuser steht Wald. Die Tür des Anmeldebüros ist zu, der Satz dazu ist neu; alle anderen Texte stammen aus dem Original.
